@@ -41,13 +41,13 @@ const BOLUMLER = [
             { x: .46, y: .395, ad: 'Ekran', b: 2.6, yazi: 'Ekranın kendi ışığı bile yanmıyor.', kim: 'e', soz: 'Bozuk olan böyle susmaz. Bu düpedüz aç.' },
             { x: .23, y: .415, ad: 'Bilgisayar', b: 3, yazi: 'Kasanın yeşil ışığı yanıyor, içinden ses geliyor.', kim: 't', soz: 'Bilgisayar çalışıyor. Kimseye gösteremiyor, o kadar.' },
             { x: .61, y: .235, ad: 'Pencere', b: 2.4, yazi: 'Şoför bağırıyor: “Kaç ton geldim?”', kim: 'm', soz: 'Ağır geldin, bekle!' },
-            { x: .12, y: .26, rx: .06, ry: .3, ad: 'Ceket', b: 3.2, yazi: 'Cebinde altı küp şeker ve bir çay kaşığı.', kim: 't', soz: 'Bu adam hazırlıklı yaşıyor.' },
+            { x: .12, y: .26, rx: .06, ry: .3, ad: 'Ceket', b: 3.2, yazi: 'Cebinde altılı küp şeker ve bir çay kaşığı. Paketten hiç eksilmemiş.', kim: 't', soz: 'Bu adam hazırlıklı yaşıyor.' },
             { x: .5, y: .62, ad: 'Masanın altı', resim: 'f1', rx: .62, ry: .22, b: 1.5, yazi: 'Karanlıktan fokurtu geliyor. Kulübede tek priz var, o da dolu.', kim: 'e', soz: 'Çay neyle kaynıyor?' },
         ],
         supheli: [
+            { ad: 'Ceketteki şekerler', alt: 'Biri bir yere kaçmış olabilir', sahne: [.05, .27, 3.4], yanlis: 'Kasayı açıp şeker aradık. Yok. Dayı paketi saydı, altı.' },
+            { ad: 'Kulübenin tek prizi', alt: 'Masanın altında saklanıyor', resim: 'f1', yer: [.67, .09, 3], dogru: true },
             { ad: 'Yorgun ekran', alt: 'Ömrünü doldurdu', sahne: [.46, .395, 3], yanlis: 'Yeni ekran getirdik. O da simsiyah, ama daha büyük.' },
-            { ad: 'Çöken bilgisayar', alt: 'İçeride bir şey oldu', sahne: [.2, .4, 3.4], yanlis: 'Kapattık, açtık. Bilgisayar yine çalışıyor, dayı yine kızgın.' },
-            { ad: 'Çaydanlık', alt: 'Fazla sakin duruyor', resim: 'f1', yer: [.6, .32, 2], dogru: true },
         ],
         tamir: { tur: 'surukle', asagi: 1, sahne: 'f1', is: 'Ekranın fişini prize sürükle', nesne: 'fis', w: .25, bas: [.44, .74], son: [.655, .088], kablo: [.36, .7], bitti: 'Ekran geldi. Çay gitti.' },
         olay: { "k": ["s1 .46 .39 2.3 .62 .24 2.1", "s1 .46 .39 1.7", "s1 .2 .42 1.9 .42 .42 1.6"], "c": ["s1 .46 .4 1.5", "s1 .46 .39 2.5", "s1 .62 .24 2.2"], "g": ["fb1.mp4 .8 .46 1.9", "f1 .6 .4 1.9"], "s": ["f1 .66 .12 2.1 .6 .36 1.5", "f1 .6 .42 2"] },
@@ -70,15 +70,15 @@ const BOLUMLER = [
         durt: ['Kırk üç oldu!', 'Genel müdür gazoz siparişi verdi!', 'Vidaları kim sayacak?', 'Kırk dört! Kutlayalım mı?'],
         noktalar: [
             { x: .15, y: .125, ad: 'Ekran', b: 1, ozel: 'log', yazi: 'Kayıtlar tam on beş dakikada bir geliyor.', kim: 't', soz: 'Ne kadar disiplinli bir gazoz.' },
-            { x: .38, y: .39, ad: 'Koliler', b: 2.6, yazi: 'Bir koli açtık. İçi vida dolu.', kim: 'e', soz: 'Tattım. Vida.' },
+            { x: .38, y: .39, ad: 'Koliler', b: 2.6, yazi: 'Önünden geçen kolileri açtık. Hepsinin içi vida.', kim: 'e', soz: 'Tattım. Vida.' },
             { x: .71, y: .48, ad: 'Okuyucu', b: 2.8, yazi: 'Vida kolisi gösterdik, “VİDA” dedi. Hiç şaşırmadı.', kim: 't', soz: 'Ne gösterirsen onu söylüyor.' },
             { x: .62, y: .575, ad: 'Okuyucunun rafı', b: 1, ozel: 'halka', yazi: 'Rafın üstünde ıslak bir halka var. Yuvarlak, taze.', kim: 'e', soz: 'Burası fabrikanın en serin yeri.' },
             { x: .23, y: .44, ad: 'İşçi', b: 3, yazi: '“Ben bir şey görm… hık!”', kim: 't', soz: 'Geçmiş olsun.' },
         ],
         supheli: [
-            { ad: 'Şaşkın okuyucu', alt: 'Vidayı gazoz sanıyor', png: 'okuyucu', yanlis: 'Yeni okuyucu taktık. Kırk beşinci gazozu daha hızlı okudu.' },
-            { ad: 'Karışan etiketler', alt: 'Koliye yanlış yapışmış', sahne: [.38, .39, 2.6], yanlis: 'Bütün etiketleri söktük: vida. Şimdi geri yapıştırıyoruz.' },
             { ad: 'Mola gazozu', alt: 'Serin yer seviyor', png: 'sise', dogru: true },
+            { ad: 'Şaşkın okuyucu', alt: 'Vidayı gazoz sanıyor', png: 'okuyucu', yanlis: 'Yeni okuyucu taktık. Kırk beşinci gazozu daha hızlı okudu.' },
+            { ad: 'Kaçak gazoz kolisi', alt: 'Vidaların arasına saklanmış', sahne: [.56, .39, 2.8], yanlis: 'Kırk koli açtık, kırk koli vida çıktı. Şimdi geri kapatıyoruz.' },
         ],
         tamir: { tur: 'surukle', sahne: 'f2', is: 'Şişeyi okuyucunun önünden çek, yere indir', nesne: 'sise', w: .15, bas: [.46, .47], son: [.2, .79], hedef: 'Buraya', bitti: 'Son okunan: VİDA' },
         olay: { "k": ["bant2.mp4 .5 .36 1 .5 .36 1", "s2 .17 .13 2.6", "f2 .6 .3 1.4"], "c": ["s2 .72 .4 2", "s2 .17 .13 2.9", "f2 .65 .3 1.6"], "s": ["f2 .7 .3 1.7 .55 .3 1.3", "s2b .17 .13 2.6", "f2 .25 .72 2 +sise .24 .74 .15"] },
@@ -105,12 +105,12 @@ const BOLUMLER = [
             { x: .2, y: .3, ad: 'Kapı', b: 2.2, yazi: 'Kilit yerinde, zorlanmamış.', kim: 'e', soz: 'Gelen kimse, hiç çıkmamış.' },
             { x: .77, y: .085, ad: 'Klima', b: 2.2, yazi: 'Her gece saat üçte kendi açılıyor, beş dakika üflüyor.', kim: 't', soz: 'Kim kurduysa çok düzenli biri.' },
             { x: .5, y: .605, ad: 'Pasta', b: 3, yazi: 'Üç gün önceki doğum gününden. Yanında not: “Dokunmayın, benim.”', kim: 'e', soz: 'Hırsız bile dokunmamış.' },
-            { x: .37, y: .43, ad: 'Çiçek', b: 2.8, yazi: 'Sulanmış, yaprakları silinmiş.', kim: 't', soz: 'Hırsızsa çok ince biri.' },
+            { x: .37, y: .43, ad: 'Çiçek', b: 2.8, yazi: 'Sulanmış, silinmiş. Dallarını salladık, alarm çalmadı: tam altında kalıyor, görmüyor.', kim: 't', soz: 'Onu kim suladıysa çok ince biri.' },
         ],
         supheli: [
+            { ad: 'Doğum günü balonu', alt: 'Parti bitti, o kaldı', png: 'balon', dogru: true },
             { ad: 'İnce ruhlu hırsız', alt: 'Girer, bakar, gider', sahne: [.2, .3, 2], yanlis: 'Gece nöbet tuttuk. Üçte alarm çaldı. İçeride yalnız biz vardık, müdür bizden şüpheleniyor.' },
-            { ad: 'Bozuk alarm', alt: 'Canı sıkılınca çalıyor', png: 'sensor', yanlis: 'Alarmı değiştirdik. Yenisi daha hassas, artık ikide de çalıyor.' },
-            { ad: 'Doğum günü balonu', alt: 'Üç gündür odada', png: 'balon', dogru: true },
+            { ad: 'Sallanan çiçek', alt: 'Rüzgâra hiç dayanamıyor', sahne: [.37, .42, 3], yanlis: 'Çiçeği koridora aldık. Üçte alarm yine çaldı. Çiçek dışarıda tek başına korktu.' },
         ],
         tamir: { tur: 'surukle', asagi: 1, sahne: 's3', is: 'Balonu kapıdan dışarı çıkar', nesne: 'balon', w: .2, bas: [.6, .24], son: [.2, .35], ip: true, bitti: 'Gece üç. Çıt yok.' },
         olay: { "k": ["s3 .405 .1 2.5", "s3 .25 .32 1.9", "s3 .5 .6 1.9"], "c": ["s3 .25 .32 1.8", "s3 .2 .3 2.3", "s3 .5 .6 2.2"], "s": ["s3 .5 .3 1.5 +balon .5 .3 .24", "s3 .5 .3 2.1 +balon .5 .3 .24", "s3 .5 .3 1.3"] },
@@ -135,12 +135,12 @@ const BOLUMLER = [
             { x: .5, y: .69, ad: 'Robot', takip: true, b: 1, ozel: 'robot', yazi: 'Pili dolu, tekerleri sağlam. Yerdeki sarı çizgiyi izliyor.', kim: 't', soz: 'Görevini yapıyor. Görev neyse.' },
             { x: .84, y: .8, ad: 'Sarı çizgi', b: 1, ozel: 'cizgi', yazi: 'Bu çizgi bizim çizdiğimiz yol değil. Dünden kalma.', kim: 'e', soz: 'Biz düz çizmiştik. Bu köşeli.' },
             { x: .27, y: .43, ad: 'Paletler', b: 2.6, yazi: 'İki palet karşılıklı konmuş. Arası tam üç adım.', kim: 't', soz: 'Niye saydın bunu?' },
-            { x: .15, y: .665, ad: 'Bant rulosu', koy: ['rulo', .17], b: 1, ozel: 'rulo', yazi: 'Yarısı kullanılmış. Üstünde kalemle “12.30” yazıyor.', kim: 'e', soz: 'Öğle arası.' },
+            { x: .15, y: .665, ad: 'Bant rulosu', koy: ['rulo', .17], b: 1, ozel: 'rulo', yazi: 'Yarısı kullanılmış. Üstünde kalemle “12.30, beşe beş” yazıyor.', kim: 'e', soz: 'Öğle arası. On kişi.' },
             { x: .87, y: .5, ad: 'Tablet', b: 1, ozel: 'harita', yazi: 'Robotun iki saatte çizdiği yol. Dikdörtgen, ortasında bir yuvarlak.', kim: 'e', soz: 'Ben bu şekli bir yerden biliyorum.' },
         ],
         supheli: [
-            { ad: 'Yorgun pil', alt: 'Kafası karışmış', png: 'robot', yanlis: 'Pili değiştirdik. Şimdi daha hızlı dönüyor.' },
             { ad: 'Silinen harita', alt: 'Yolunu unutmuş', ozel: 'harita0', yanlis: 'Haritayı baştan yükledik. Robot teşekkür etti, tura devam etti.' },
+            { ad: 'Dans provası', alt: 'Yere adımlar çizilmiş', ozel: 'cizgi', yanlis: 'Müzik açtık. Robot ritme hiç uymadı, biz biraz uyduk.' },
             { ad: 'Öğle arası maçı', alt: 'Dün kaç kaç bitti?', png: 'top', dogru: true },
         ],
         tamir: { tur: 'sok', sahne: 's4', is: 'Parmağını çizgilerin üstünde gezdir, bandı sök', bitti: 'Robot işe döndü.' },
@@ -171,8 +171,8 @@ const BOLUMLER = [
         ],
         supheli: [
             { ad: 'Etiket yazıcısı', alt: 'Canı ne isterse basıyor', ozel: 'etiketk', yanlis: 'Yeni yazıcı taktık. O da on dakika sonrasını yazıyor, ama daha net.' },
-            { ad: 'Huysuz depo', alt: 'Bahane arıyor', sahne: [.76, .15, 3], yanlis: 'Depoyu ikna ettik, artık her şeyi alıyor. Az önce salı gününü teslim aldı.' },
             { ad: 'Duvar saati', alt: 'Fazla kendinden emin', sahne: [.279, .124, 4], dogru: true },
+            { ad: 'Huysuz depo', alt: 'Bahane arıyor', sahne: [.76, .15, 3], yanlis: 'Depoyu ikna ettik, artık her şeyi alıyor. Az önce salı gününü teslim aldı.' },
         ],
         tamir: { tur: 'saat', sahne: 's5', is: 'Uzun kolu çevir, saati 14.10 yap', bitti: 'Koliler bugüne döndü.' },
         olay: { "k": ["s5 .73 .15 2.5", "#koli", "s5 .27 .1 2.6"], "c": ["s5 .27 .1 2.5", "s5 .73 .15 2.6", "#koli"], "s": ["ara5 .5 .45 1.1", "ara5 .5 .42 1.5", "ara5 .5 .42 1.9", "ara5 .5 .42 1.3", "ara5 .5 .42 2.1"] },
@@ -201,8 +201,8 @@ const BOLUMLER = [
             { x: .25, y: .47, ad: 'Duvardaki yazı', b: 2, yazi: '“Mutlu Yıllar Salça Ailesi.” Yarısı inmiş, yarısı direniyor.', kim: 't', soz: 'Süsleri kim kaldırıyor? Belli ki kimse.' },
         ],
         supheli: [
-            { ad: 'Renk körü kamera', alt: 'Gözü bozulmuş', sahne: [.71, .42, 2.8], yanlis: 'Yeni kamera taktık. Domatesi daha net görüyor: net yeşil.' },
             { ad: 'Çekingen domates', alt: 'Daha kızaracak', png: 'domates', yanlis: 'Üç gün beklettik. Artık salça istemiyor, sirke istiyor.' },
+            { ad: 'Renk körü kamera', alt: 'Gözü bozulmuş', sahne: [.71, .42, 2.8], yanlis: 'Yeni kamera taktık. Domatesi daha net görüyor: net yeşil.' },
             { ad: 'Yılbaşı süsü', alt: 'Tatil bitti, o bitmedi', png: 'sus', dogru: true },
         ],
         tamir: { tur: 'surukle', sahne: 'f6', is: 'Yeşil ışıklı süsü kameranın önünden aşağı çek', nesne: 'sus', w: .5, bas: [.55, .43], son: [.5, .83], bitti: 'Olgun. Olgun. Olgun.' },
@@ -232,9 +232,9 @@ const BOLUMLER = [
             { x: .87, y: .39, ad: 'Pano', resim: 'pano7', tam: 1, yazi: '“Hayırlı olsun! Ustabaşımız şef oldu.”', kim: 't', soz: 'Kutlama bugünmüş.' },
         ],
         supheli: [
+            { ad: 'Terfi baklavası', alt: 'Herkese ikram edilmiş', png: 'baklava', dogru: true },
             { ad: 'Kibirli okuyucu', alt: 'Kimseyi beğenmiyor', sahne: [.72, .525, 4.4], yanlis: 'Yenisini taktık. İlk basanı tanıdı, ikincide o da yapıştı.' },
-            { ad: 'Silinen kayıtlar', alt: 'Herkesi unutmuş', sahne: [.09, .46, 4], yanlis: 'Altmış kişiyi baştan kaydettik. Şimdi hepsini aynı kişi sanıyor.' },
-            { ad: 'Terfi baklavası', alt: 'Tatlı yedik, tatlı bastık', png: 'baklava', dogru: true },
+            { ad: 'Çiçeği burnunda şef', alt: 'Sabah ustabaşıydı, yüzü değişti', sahne: [.38, .47, 3.4], yanlis: 'Ustabaşını eski işine döndürdük. Kapı onu yine tanımadı, şimdi o da bizi tanımıyor.' },
         ],
         tamir: { tur: 'sil', sahne: 'f7', is: 'Parmağını gezdir, camı sil', cam: [.498, .624, .131], bitti: 'Hoş geldin ustabaşı' },
         olay: { "k": ["f7 .5 .4 1.3", "f7 .5 .38 1.8", "f7 .5 .64 1.6"], "c": ["f7 .5 .4 1.2", "f7 .5 .38 1.9", "f7 .5 .64 1.4"], "s": ["ara7 .5 .4 1.2", "ara7 .5 .38 1.7", "ara7 .5 .4 1.4", "ara7 .5 .64 1.7"] },
@@ -256,7 +256,7 @@ const BOLUMLER = [
         ],
         durt: ['Yine geri geliyor!', 'Yükleme durdu, herkes duvara yapıştı!', 'Bir işçi görünmez forklifte yol verdi!', 'Sus bakayım. Size demedim.'],
         noktalar: [
-            { x: .8, y: .52, ad: 'Forkliftler', rx: .76, ry: .5, b: 2, yazi: 'Üçü de park yerinde, anahtarları asılı.', kim: 'e', soz: 'Dördüncüsü varsa çok iyi saklanıyor.' },
+            { x: .8, y: .52, ad: 'Forkliftler', rx: .76, ry: .5, b: 2, yazi: 'Üçü de park yerinde, anahtarları asılı. Yoldaki karpuz kamyonu da kapalı, şoförü uyuyor.', kim: 'e', soz: 'Dördüncüsü varsa çok iyi saklanıyor.' },
             { x: .09, y: .43, ad: 'Uyarı hoparlörü', b: 3.4, yazi: 'Fişini çektik. “Bip bip” yine geldi.', kim: 't', soz: 'Demek ses bundan çıkmıyor.' },
             { x: .36, y: .612, ad: 'Pencerenin önü', rx: .34, ry: .59, b: 4, yazi: 'Çekirdek kabukları. Hepsi çok küçük kırılmış.', kim: 't', soz: 'Bekçinin ağzı bu kadar küçük mü?' },
             { x: .13, y: .6, ad: 'Bekçinin masası', rx: .15, ry: .595, b: 4, yazi: 'Bir simit, iki bardak. Biri çay, biri su.', kim: 'e', soz: 'Su bardağı yüksük kadar.' },
@@ -264,8 +264,8 @@ const BOLUMLER = [
         ],
         supheli: [
             { ad: 'Azan hoparlör', alt: 'Kendi kendine ötüyor', sahne: [.09, .43, 3.6], yanlis: 'Hoparlörü söktük. Çantada sustu, avluda ötmeye devam ediyor.' },
-            { ad: 'Kaçak forklift', alt: 'Plakasız, izinsiz', png: 'forklift', yanlis: 'Avluyu üç kere dolaştık. Arkamızdan bip bip geldi, biz de kaçtık.' },
-            { ad: 'Bekçinin misafiri', alt: 'Örtüsü kıpırdıyor', sahne: [.37, .55, 3.6], dogru: true },
+            { ad: 'Karpuz kamyonu', alt: 'Geri geri satış yapıyor', sahne: [.43, .395, 3.6], yanlis: 'Kamyondan iki karpuz aldık, tatlı çıktı. Bip bip hâlâ avluda.' },
+            { ad: 'Bekçinin misafiri', alt: 'Örtünün altında dinleniyor', sahne: [.37, .55, 3.6], dogru: true },
         ],
         tamir: { tur: 'surukle', sahne: 'f8', is: 'Çekirdeği kafese sürükle', nesne: 'cekirdek', w: .22, bas: [.5, .87], son: [.5, .5], bitti: 'Çıtır. Çıtır. Sessizlik.' },
         olay: { "k": ["s8 .25 .5 2.1", "s8 .2 .2 2", "s8 .25 .5 2.5"], "c": ["s8 .2 .3 2", "s8 .25 .5 2.2", "s8 .2 .2 2.3"], "s": ["f8 .5 .45 1.1", "f8 .5 .4 1.5", "f8 .5 .42 1.9"] },
@@ -290,13 +290,13 @@ const BOLUMLER = [
             { x: .59, y: .2, ad: 'Robot kol', rx: .5, ry: .27, b: 1.7, yazi: 'Koliyi düzgün koyuyor, sonra üç kere el sallıyor. Hep üç.', kim: 't', soz: 'Bozuk kol böyle düzenli sallamaz.' },
             { x: .3, y: .775, ad: 'Boş alan', rx: .4, ry: .82, b: 1.7, yazi: 'El salladığı yerde kimse yok. Yerde tebeşirle “burada durun” yazıyor.', kim: 'e', soz: 'Yazı yere bu kadar yakın. Duranlar kısaymış.' },
             { x: .15, y: .56, ad: 'Kumanda panosu', resim: 'p9k', tam: 1, yazi: 'Seçme düğmesi 1’de değil, 2’de. Yanında yapışkan bir parmak izi.', kim: 't', soz: '1 iş. 2 gösteri. Kime?' },
-            { x: .46, y: .655, ad: 'Robotun gövdesi', b: 4, yazi: 'Üstünde kalp şeklinde bir çıkartma var.', kim: 'e', soz: 'Bunu biz yapıştırmadık. Keşke yapıştırsaydık.' },
+            { x: .46, y: .655, ad: 'Robotun gövdesi', b: 4, yazi: 'Üstünde kalp şeklinde bir çıkartma var. Altında ne kablo var ne düğme.', kim: 'e', soz: 'Bunu biz yapıştırmadık. Keşke yapıştırsaydık.' },
             { x: .81, y: .8, ad: 'Yerde bir kâğıt', resim: 'resim9', tam: 1, yazi: 'Pastel boyayla robot resmi. Robotun kirpikleri var.', kim: 't', soz: 'Ressam ünlü değil. Henüz.' },
         ],
         supheli: [
             { ad: 'Yorulan motor', alt: 'Kolu uyuşmuş', sahne: [.3, .4, 3.4], yanlis: 'Motoru değiştirdik. Artık iki kat coşkulu sallıyor.' },
-            { ad: 'Yalnız robot', alt: 'Arkadaş arıyor', sahne: [.65, .2, 3.4], yanlis: 'Yanına Emre’yi koyduk. Robot mutlu, Emre yoruldu.' },
-            { ad: 'Dünkü okul gezisi', alt: 'Kırk kişi, ikişerli sıra', png: 'resim9', dogru: true },
+            { ad: 'Âşık robot', alt: 'Kalbini açık açık taşıyor', sahne: [.44, .65, 3.4], yanlis: 'Kalbi söktük. Robot yine salladı, ama kırgın. Geri yapıştırdık.' },
+            { ad: 'Dünkü okul gezisi', alt: 'Kırk kişi, ikişerli sıra', sahne: [.81, .8, 3.2], dogru: true },
         ],
         tamir: { tur: 'cevir', sahne: 'p9', is: 'Düğmeyi 2’den 1’e çevir', nesne: 'dugme9', yer: [.5, .6525, .33], bas: 45, son: -45, bitti: 'Koli. Koli. Koli. Selam yok.' },
         olay: { "k": ["s9 .6 .25 1.6", "s9 .55 .4 1.2", "s9 .15 .58 2.2"], "c": ["s9 .5 .4 1.15", "s9 .65 .2 2", "s9 .5 .4 1.3"], "s": ["f9 .5 .45 1.2", "f9 .6 .45 1.6", "f9 .4 .5 1.3"] },
@@ -322,12 +322,12 @@ const BOLUMLER = [
             { x: .18, y: .775, ad: 'Telefon', resim: 'tel10', tam: 1, yazi: 'Sakarya’daki müşteri bir koli çivi istemiş.', kim: 'e', soz: 'Üç yüz palet gitti. Ömür boyu çivi.' },
             { x: .8, y: .775, ad: 'Masa', rx: .8, ry: .805, b: 2.6, yazi: 'Peçetenin üstünde yarım simit.', kim: 'e', soz: 'Çıtır. Şahitlik yapabilir.' },
             { x: .4, y: .7, ad: 'Klavye', rx: .29, ry: .696, b: 4.6, yazi: 'Bir tuş ötekilerden biraz aşağıda duruyor.', kim: 't', soz: 'Altında bir şey var gibi.' },
-            { x: .5, y: .235, ad: 'Duvardaki harita', rx: .5, ry: .165, b: 1.25, yazi: 'Sakarya’ya on dört raptiye batırılmış.', kim: 'm', soz: 'Gidenleri işaretliyordum. Raptiye bitti.' },
+            { x: .5, y: .235, ad: 'Duvardaki harita', rx: .5, ry: .165, b: 1.25, yazi: 'Sakarya’ya on dört raptiye batırılmış. Kutusu da on dörtlük, eksik yok.', kim: 'm', soz: 'Gidenleri işaretliyordum. Raptiye bitti.' },
         ],
         supheli: [
-            { ad: 'Hemşeri sistem', alt: 'Memleketini özlemiş', sahne: [.47, .47, 2.2], yanlis: 'Programı baştan kurduk. Açılır açılmaz Sakarya dedi, özlem büyükmüş.' },
-            { ad: 'Takıntılı tır', alt: 'Yolu ezberlemiş', sahne: [.36, .15, 2.6], yanlis: 'Tırın yol tarifini sıfırladık. Tarif doğru, adres Sakarya.' },
             { ad: 'Simidin susamı', alt: 'Küçük, ama çok çalışkan', png: 'susam', dogru: true },
+            { ad: 'Hemşeri sistem', alt: 'Memleketini özlemiş', sahne: [.47, .47, 2.2], yanlis: 'Programı baştan kurduk. Açılır açılmaz Sakarya dedi, özlem büyükmüş.' },
+            { ad: 'Kaçak raptiye', alt: 'Haritadan düşmüş olabilir', sahne: [.34, .17, 5], yanlis: 'Raptiyeleri söküp saydık: on dört, tamam. O sırada Sakarya’ya bir tır daha çıktı.' },
         ],
         tamir: { tur: 'surukle', sahne: 'f10', is: 'Susamı tuşun altından çek', nesne: 'susam', w: .1, bas: [.5, .555], son: [.5, .86], ust: [.36, .42, .64, .553], bitti: 'TRABZON. ANTALYA. ANKARA.' },
         olay: { "k": ["s10 .42 .17 1.8", "s10 .27 .17 2.8", "s10 .5 .52 1.6"], "c": ["s10 .45 .3 1.3", "s10 .27 .17 2.4", "s10 .5 .5 2"], "s": ["ara10 .5 .45 1.6", "ara10 .75 .82 2", "ara10 .5 .45 1.8", "ara10 .75 .82 2.3"] },
@@ -349,7 +349,7 @@ const BOLUMLER = [
         ],
         durt: ['Buzdolabını merdivenden çıkarıyoruz, acele edin!', 'Hâlâ üç yazıyor!', 'İkinci kattayız, dinleniyoruz!', 'Buzdolabı da yoruldu!'],
         noktalar: [
-            { x: .645, y: .51, ad: 'Çağırma düğmesi', rx: .68, b: 4.4, yazi: 'Basınca ışığı yanıyor, yukarıdan “dınn” sesi geliyor.', kim: 't', soz: 'Duymuş. Gelemiyor.' },
+            { x: .645, y: .51, ad: 'Çağırma düğmesi', rx: .68, b: 4.4, yazi: 'Basınca ışığı yanıyor, yukarıdan “dınn” sesi geliyor. Buzdolabı daha hiç binmemiş, sırada.', kim: 't', soz: 'Duymuş. Gelemiyor.' },
             { x: .375, y: .305, ad: 'Kat göstergesi', resim: 'kat11', tam: 1, yazi: '3 yazıyor. Yanında küçük bir yazı: “KAPI AÇIK.”', kim: 'e', soz: 'Kapısı açık asansör inmez. Haklı.' },
             { x: .84, y: .69, ad: 'Merdiven', b: 3.2, yazi: 'Basamaklarda tuzlu su damlaları. Emre tattı: “Lahana.”', kim: 't', soz: 'Niye tadıyorsun?' },
             { x: .37, y: .69, ad: 'Aşçı', ry: .58, b: 2.1, yazi: '“Ben bir kere indirip çıkardım, ellerim doluydu.”', kim: 't', soz: 'Neyle doluydu?' },
@@ -357,8 +357,8 @@ const BOLUMLER = [
         ],
         supheli: [
             { ad: 'Küskün asansör', alt: 'Gönlü alınmamış', resim: 'ara11', yer: [.375, .52, 2.2], yanlis: 'Üç kişi özür diledi. Işığı yandı, yerinden oynamadı.' },
-            { ad: 'Kısa devre yapan düğme', alt: 'Basınca üzülüyor', sahne: [.645, .515, 5], yanlis: 'Düğmeyi yeniledik. Çok güzel yanıyor. Asansör hâlâ üçte.' },
-            { ad: 'Turşu bidonu', alt: 'Kapıda nöbet tutuyor', png: 'bidon', dogru: true },
+            { ad: 'Turşu bidonu', alt: 'Yemekhanenin gözdesi', png: 'bidon', dogru: true },
+            { ad: 'Ağır buzdolabı', alt: 'Asansörün gözünü korkutmuş', sahne: [.07, .61, 3], yanlis: 'Buzdolabını ikinci kata taşıdık. Asansör hâlâ üçte, belimiz de bizde değil.' },
         ],
         tamir: { tur: 'surukle', sahne: 'f11', is: 'Turşu bidonunu kapının arasından mutfağa it', nesne: 'bidon', w: .25, bas: [.32, .6], son: [.68, .79], bitti: '3… 2… 1… Dınn!' },
         olay: { "k": ["s11 .37 .3 2.4", "s11 .37 .3 3", "s11 .85 .55 2.4"], "c": ["s11 .37 .3 2.2", "s11 .85 .5 2.2", "s11 .84 .33 2.8"], "s": ["ara11 .4 .4 1.5", "ara11 .15 .68 2", "ara11 .15 .68 2.4", "ara11 .4 .4 1.3"] },
@@ -380,16 +380,16 @@ const BOLUMLER = [
         ],
         durt: ['Bir terminal daha gitti!', 'Köşeye nazar boncuğu astım, yetmedi!', 'Güzel bir koku geliyor, siz de alıyor musunuz?', 'Ayıldı! Yok, yine gitti!'],
         noktalar: [
-            { x: .375, y: .6, ad: 'El terminali', b: 3.6, yazi: 'Köşeye girince “BAĞLANTI YOK” diyor, iki adım geri gidince geliyor.', kim: 'e', soz: 'Ben de pazartesileri böyleyim.' },
+            { x: .375, y: .6, ad: 'El terminali', b: 3.6, yazi: 'Burada “BAĞLANTI YOK” diyor. İki adım ötede, nazar boncuğunun tam altında çekiyor.', kim: 'e', soz: 'Ben de pazartesileri böyleyim.' },
             { x: .525, y: .235, ad: 'Kablosuz ağ kutusu', ry: .2, b: 3, yazi: 'Tam tepede, ışığı yanıyor.', kim: 't', soz: 'Sağlam. Konuşuyor, ama biri lafını kesiyor.' },
             { x: .58, y: .45, ad: 'Duvar', b: 2.4, yazi: 'Arkasından uğultu geliyor, sonra “dınn”. Terminal o anda ayılıyor.', kim: 't', soz: '“Dınn” deyince düzeldi. Not al.' },
             { x: .8, y: .345, ad: 'Havalandırma', b: 3, yazi: 'İçinden yaprak sarma kokusu geliyor. Limonlu.', kim: 'e', soz: 'Delil bu yönde. Ben gidiyorum.' },
             { x: .74, y: .8, ad: 'Saklama kabı', resim: 'kap12', tam: 1, yazi: 'İçinde sarma var, kapağında bir not.', kim: 't', soz: 'Arkada bir mutfak var.' },
         ],
         supheli: [
-            { ad: 'Uğursuz köşe', alt: 'Mal kabulcü emin', sahne: [.2, .42, 1.9], yanlis: 'Köşeyi süpürdük, lambasını değiştirdik. Terminal daha aydınlık bir yerde bayıldı.' },
-            { ad: 'Tembel ağ kutusu', alt: 'Canı istemeyince çekmiyor', sahne: [.525, .2, 3.6], yanlis: 'Yenisini taktık. Dolma ısınınca o da sustu.' },
-            { ad: 'Eski mikrodalga', alt: 'Duvarın tam arkasında', png: 'mikro', dogru: true },
+            { ad: 'Tembel ağ kutusu', alt: 'Canı istemeyince çekmiyor', sahne: [.525, .2, 3.6], yanlis: 'Yenisini taktık. Öğlene kadar konuştu, sonra o da sustu.' },
+            { ad: 'Eski mikrodalga', alt: 'Kapağı biraz yorgun', png: 'mikro', dogru: true },
+            { ad: 'Nazar boncuğu', alt: 'Bütün çekimi üstüne almış', sahne: [.17, .32, 4.4], yanlis: 'Boncuğu indirdik. Terminal yine bayıldı, üstüne lamba patladı.' },
         ],
         tamir: { tur: 'surukle', sahne: 'f12', is: 'Mikrodalgayı mutfağın öbür ucuna taşı', nesne: 'mikro', w: .34, bas: [.25, .51], son: [.68, .55], bitti: 'BAĞLANDI' },
         olay: { "k": ["s12 .36 .6 2", "s12 .45 .5 1.3", "s12 .17 .33 2.6"], "c": ["s12 .36 .6 1.7", "s12 .36 .62 2.6", "s12 .3 .5 1.5"], "s": ["ara12 .5 .2 1.8", "ara12 .17 .33 2.4", "ara12 .72 .82 2.2"] },
@@ -412,15 +412,15 @@ const BOLUMLER = [
         durt: ['Külahlar suya girdi!', 'Çikolatayla çilek birleşti, yeni bir şey oldu!', 'Mont giydim, terledim!', 'Limonlu dayanıyor, limonlu güçlü!'],
         noktalar: [
             { x: .255, y: .285, ad: 'Ekran', resim: 'ekran13', tam: 1, yazi: 'Eksi otuz yazıyor. Emre kazağını çıkardı.', kim: 'e', soz: 'Ben mi yanlışım, ekran mı?' },
-            { x: .66, y: .285, ad: 'Soğutucu', rx: .75, ry: .25, b: 2.1, yazi: 'Sapasağlam, duruyor. Ekrana bakıp dinleniyor.', kim: 't', soz: 'Soğuk sanıyor. Görevini bitirmiş.' },
+            { x: .66, y: .285, ad: 'Soğutucu', rx: .75, ry: .25, b: 2.1, yazi: 'Sapasağlam, içi de boş. Ekrana bakıp dinleniyor.', kim: 't', soz: 'Soğuk sanıyor. Görevini bitirmiş.' },
             { x: .47, y: .7, ad: 'Dondurma', b: 1.5, yazi: 'Üç kova, tek göl. Emre kaşık istedi.', kim: 't', soz: 'Delil yenmez.' },
             { x: .155, y: .455, ad: 'Kayıt defteri', resim: 'kayit13', tam: 1, yazi: 'Alarm iki gün çalmış, üçüncü gün susmuş.', kim: 't', soz: 'Ateşi mi var?' },
             { x: .85, y: .52, ad: 'Atkı', ry: .44, b: 2, yazi: 'Ucu sarkıyor, damlıyor. Öbür ucu duvardaki küçük kutuya dolanmış.', kim: 'e', soz: 'Kutuya sarılmış. Şefkatle.' },
         ],
         supheli: [
-            { ad: 'Tembel soğutucu', alt: 'Yazı sevmiyor', sahne: [.75, .25, 2.4], yanlis: 'Yeni soğutucu taktık. Ekrana baktı, o da oturdu.' },
+            { ad: 'Mavi buz torbası', alt: 'İyilik olsun diye gelmiş', png: 'buz', dogru: true },
             { ad: 'Yalancı ekran', alt: 'Hava atıyor', sahne: [.255, .285, 2.8], yanlis: 'Ekranı değiştirdik. Eksi otuzu daha büyük yazıyor.' },
-            { ad: 'Sensördeki buz torbası', alt: 'Atkıyla sarılmış', png: 'buz', dogru: true },
+            { ad: 'Kaçak külah', alt: 'Soğutucuya sıkışmış olabilir', sahne: [.38, .785, 4], yanlis: 'Külahları topladık. İki taneydi, Emre’den sonra bir. Depo hâlâ sıcak.' },
         ],
         tamir: { tur: 'surukle', sahne: 'f13', sonra: 'f13b', is: 'Buz torbasını sensörün üstünden kaldır', nesne: 'buz', w: .78, bas: [.5, .55], son: [.5, .88], bitti: '+9 °C. Soğutucu uyandı.' },
         olay: { "k": ["s13 .3 .28 2.2", "s13 .75 .25 2", "s13 .5 .7 1.7"], "c": ["s13 .5 .5 1.2", "s13 .75 .72 2.2", "s13 .25 .74 2.2"], "s": ["ara13 .8 .4 1.9", "ara13 .5 .7 1.6", "ara13 .5 .7 2", "ara13 .5 .5 1.3"] },
@@ -444,14 +444,14 @@ const BOLUMLER = [
         noktalar: [
             { x: .5, y: .5, ad: 'Vidalar', b: 2.8, yazi: 'Zincir gibi tutunmuşlar, hepsi kutunun aynı yanına eğiliyor.', kim: 't', soz: 'Hepsini aynı yerden biri çağırıyor.' },
             { x: .45, y: .34, ad: 'Doldurma ağzı', b: 2.2, yazi: 'Tam ortalı, sağlam. Vida düz düşüyor, kutuya yaklaşınca yana kaçıyor.', kim: 'e', soz: 'Son anda vazgeçiyor.' },
-            { x: .19, y: .7, ad: 'Emre’nin cebi', rx: .27, ry: .68, b: 3.6, yazi: 'Anahtarlığı cebinden çıkmaya çalışıyor.', kim: 'e', soz: 'Beni de düğüne çekiyor.' },
+            { x: .19, y: .7, ad: 'Emre’nin cebi', rx: .27, ry: .68, b: 3.6, yazi: 'Anahtarlığı cebinden çıkmaya çalışıyor. Emre uzaklaştı, vidalar yine aynı yana eğildi.', kim: 'e', soz: 'Beni de düğüne çekiyor.' },
             { x: .47, y: .755, ad: 'Makinenin altı', b: 3.4, yazi: 'Tozda dört köşe bir iz, yanından bir kablo geçiyor.', kim: 't', soz: 'Buraya dün ağır bir şey koymuşlar.' },
             { x: .82, y: .72, ad: 'Usta', ry: .63, b: 1.9, yazi: 'Ayağıyla tempo tutuyor. “Ne dinliyorsunuz?” diye sorduk.', kim: 'm', soz: 'Makinenin sesini! Ritmi var!' },
         ],
         supheli: [
-            { ad: 'Yamuk doldurma ağzı', alt: 'Hedefi tutturamıyor', sahne: [.45, .34, 2.6], yanlis: 'Milimle ayarladık. Vidalar milimle halaya katıldı.' },
+            { ad: 'Emre’nin anahtarlığı', alt: 'Cebinde duramıyor', sahne: [.31, .685, 4.6], yanlis: 'Emre’yi dışarı çıkardık. Halay bozulmadı, anahtarlık camdan bakıyor.' },
             { ad: 'Yapışkan vidalar', alt: 'Yağı fazla kaçmış', sahne: [.49, .5, 3.6], yanlis: 'Hepsini tek tek sildik. Tertemiz halay çekiyorlar.' },
-            { ad: 'Gizli hoparlör', alt: 'İçinde koca bir mıknatıs var', png: 'hoparlor', dogru: true },
+            { ad: 'Ustanın hoparlörü', alt: 'Bası güzel geliyor', png: 'hoparlor', dogru: true },
         ],
         tamir: { tur: 'surukle', sahne: 'f14', is: 'Hoparlörü kutunun altından çek', nesne: 'hoparlor', w: .56, bas: [.5, .58], son: [.5, .87], bitti: 'Şıngır. Kutu dolu.' },
         olay: { "k": ["s14 .47 .47 2.5", "s14 .47 .42 2.8", "s14 .47 .3 2.5"], "c": ["s14 .45 .35 2.5", "s14 .47 .47 2.8", "s14 .47 .45 2.5"], "s": ["ara14 .75 .36 2", "ara14 .45 .4 1.5", "ara14 .5 .5 1.2", "ara14 .45 .55 2.2"] },
@@ -477,12 +477,12 @@ const BOLUMLER = [
             { x: .76, y: .24, ad: 'Tavandaki küçük göz', ry: .17, b: 4, yazi: 'Hareket görünce ışığı açıyor, görmeyince kapatıyor.', kim: 't', soz: 'Elektrik boşa gitmesin diye. Fikir benimdi.' },
             { x: .2, y: .62, ad: 'Yeni koltuklar', resim: 'etiket15', tam: 1, yazi: 'Etiketi hâlâ üstünde.', kim: 'e', soz: 'Doğru yazmışlar.' },
             { x: .42, y: .715, ad: 'Çay tepsisi', b: 4, yazi: 'Herkesin eli uzanacak yerde. Kimse kalkmıyor.', kim: 't', soz: 'Bunu da biz düzenledik.' },
-            { x: .66, y: .74, ad: 'Telefon', rx: .61, ry: .738, b: 4.6, yazi: 'Dayı sordu: “Evladım, fişe baktınız mı?” Baktık, dedik.', kim: 'd', kimAd: 'Kantarcı dayı', soz: 'Kendinize baktınız mı?' },
+            { x: .66, y: .74, ad: 'Telefon', rx: .61, ry: .738, b: 4.6, yazi: 'Dayı güldü: “Ben kimseye ah etmem evladım. Fişe baktınız mı?” Baktık, dedik.', kim: 'd', kimAd: 'Kantarcı dayı', soz: 'Kendinize baktınız mı?' },
         ],
         supheli: [
+            { ad: 'Kantarcı dayının ahı', alt: 'Fişi sorduk diye tutmuş', sahne: [.6, .735, 5], yanlis: 'Dayıdan özür diledik. Affetti, ekmek istedi. Işık yine söndü.' },
+            { ad: 'Bizim ekip', alt: 'Koltuklardan çok memnun', resim: 'ekip15', yer: [.5, .45, 1.15], dogru: true },
             { ad: 'Yorgun ampul', alt: 'Mesai bitmeden uyuyor', sahne: [.48, .28, 3.6], yanlis: 'Yenisini taktık. On dakika sonra o da uyudu.' },
-            { ad: 'Elektrik faturası', alt: 'Ödenmemiş olabilir', png: 'fatura15', yanlis: 'Ödenmiş. Hatta az gelmiş. Sebebini şimdi anlıyoruz.' },
-            { ad: 'Hiç kıpırdamayan ekip', alt: 'Işık bizi yok sanıyor', resim: 'ekip15', yer: [.5, .45, 1.15], dogru: true },
         ],
         tamir: { tur: 'salla', sahne: 'f15', sonra: 's15', is: 'Parmağını sağa sola götür, tavana el salla', nesne: 'el15', w: .36, bas: [.5, .55], bitti: 'Işık geldi. Biz buradaymışız.' },
         olay: { "k": ["s15 .48 .28 1.8", "s15 .5 .7 1.7", "s15 .3 .6 1.7"], "c": ["s15 .5 .4 1.2", "s15 .48 .28 2.2", "s15 .8 .6 1.8"], "s": ["ara15 .48 .28 1.8", "ara15 .5 .72 1.8", "ara15 .5 .5 1.3", "ara15 .48 .28 2.4"] },
@@ -1031,8 +1031,10 @@ const SESLER = Object.fromEntries("r1a r1b r1c r1e r1f r1g r1h r1i r1j r2a r2b r
             k.querySelector('b').textContent = S.ad;
             k.querySelector('span').textContent = S.alt;
             if (S.png) {
-                r.className = 'png';
-                r.style.backgroundImage = `url(${R(S.png)})`;
+                const z = el('<u></u>');
+                r.append(z);
+                yakin(z, R(B.sahne), ...(S.arka || [.5, .5, 1.6]));
+                r.append(el(`<img src="${R(S.png)}" alt="">`));
             }
             else if (S.ozel)
                 r.append(el(OZEL[S.ozel]()));
@@ -1055,9 +1057,9 @@ const SESLER = Object.fromEntries("r1a r1b r1c r1e r1f r1g r1h r1i r1j r2a r2b r
                 fx.hata();
                 (_b = navigator.vibrate) === null || _b === void 0 ? void 0 : _b.call(navigator, 120);
                 D.yanlis.add(j);
-                const q = el(`<div class="perde" style="z-index:30"><div class="kagit" role="dialog"><h2>Değilmiş.</h2><p class="y"></p><div class="yorum"><i class="${j % 2 ? 't' : 'e'}"></i><p></p></div><button class="btn">Bir daha düşünelim</button></div></div>`);
+                const q = el(`<div class="perde" style="z-index:30"><div class="kagit" role="dialog"><h2>Değilmiş.</h2><p class="y"></p><div class="yorum"><i class="${D.yanlis.size > 1 ? 't' : 'e'}"></i><p></p></div><button class="btn">Bir daha düşünelim</button></div></div>`);
                 q.querySelector('.y').textContent = S.yanlis;
-                q.querySelector('.yorum p').textContent = ['Müşteriye bunu sen söyle.', 'Bunu rapora yazmayalım.', 'Ben arabadayım.'][j];
+                q.querySelector('.yorum p').textContent = D.yanlis.size > 1 ? 'Bunu rapora yazmayalım.' : 'Müşteriye bunu sen söyle.';
                 q.querySelector('.btn').onclick = () => { fx.tik(); q.remove(); k.classList.add('olmadi'); };
                 alan.append(q);
             };
