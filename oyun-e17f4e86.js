@@ -499,6 +499,31 @@ const SESLER = Object.fromEntries("r1a r1b r1c r1e r1f r1g r1h r1i r1j r2a r2b r
     const bekle = ms => new Promise(r => setTimeout(r, KURU ? Math.min(ms, 30) : ms));
     const R = n => `s/${n}.webp`, V = n => `v/${n}.mp4`, P = n => `v/${n}.jpg`;
     const E = { m: null, e: 'Emre', t: 'Teknisyen', d: '' };
+    /* ---------- çerezsiz ziyaret sayacı: yalnız yayındaki adreste, deneme girişleri sayılmaz; yüklenmezse oyun etkilenmez ---------- */
+    const SAYAC = /github\.io$/.test(location.hostname) && !/[?&]deneme/.test(location.search), sayildi = new Set();
+    const sayAc = () => { try {
+        if (!SAYAC)
+            return;
+        const b = document.createElement('script');
+        b.type = 'module';
+        b.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        b.setAttribute('data-cf-beacon', '{"token": "e8d4ba234d8b4fba9e95aefba3cc073d"}');
+        document.body.append(b);
+    }
+    catch (_a) { } };
+    const say_ = ad => { try {
+        if (!SAYAC || sayildi.has(ad))
+            return;
+        sayildi.add(ad);
+        const f = document.createElement('iframe');
+        f.src = `say/${ad}/`;
+        f.title = '';
+        f.tabIndex = -1;
+        f.setAttribute('aria-hidden', 'true');
+        f.style.cssText = 'position:fixed;left:-9px;top:0;width:2px;height:2px;border:0;opacity:0;pointer-events:none';
+        document.body.append(f);
+    }
+    catch (_a) { } };
     /* ---------- kayıt ---------- */
     const ANAHTAR = 'hatniyedurdu1';
     let kayit = { sonuc: {}, gunler: [], ses: true };
@@ -523,7 +548,8 @@ const SESLER = Object.fromEntries("r1a r1b r1c r1e r1f r1g r1h r1i r1j r2a r2b r
         if (dn.has('deneme'))
             return Math.min(BOLUMLER.length, +dn.get('deneme') || 1); // yayin gununden once telefonda denemek icin
         const [y, a, g] = AYAR.yayin.split('-').map(Number);
-        return Math.max(0, Math.min(BOLUMLER.length, gunNo() - Math.floor(Date.UTC(y, a - 1, g) / 864e5) + 1));
+        const n = gunNo() - Math.floor(Date.UTC(y, a - 1, g) / 864e5);
+        return n < 0 ? 0 : Math.min(BOLUMLER.length, n + 2); // ilk gün iki arıza, sonra her gün bir yeni
     };
     /* ---------- ses: efektler kodla üretilir, replikler dosyadan; hepsi aynı ses yolundan çıkar ---------- */
     let ac = null;
@@ -864,14 +890,14 @@ const SESLER = Object.fromEntries("r1a r1b r1c r1e r1f r1g r1h r1i r1j r2a r2b r
     const ipSvg = '<svg viewBox="0 0 100 130"><path d="M50 0C38 35 64 60 48 90S56 120 50 130" fill="none" stroke="#fff" stroke-width="2.500"/></svg>';
     /* ================= EKRANLAR ================= */
     function ev_() {
-        const A = acik(), son = Math.max(0, A - 1), siradaki = AYAR.yayin ? son : Math.max(0, BOLUMLER.findIndex((_, i) => !kayit.sonuc[i])), S = seri(), B = BOLUMLER[siradaki];
+        const A = acik(), son = Math.max(0, A - 1), bos = BOLUMLER.findIndex((_, i) => i < A && !kayit.sonuc[i]), siradaki = bos < 0 ? (AYAR.yayin ? son : 0) : AYAR.yayin && A > 2 && !kayit.sonuc[son] ? son : bos, S = seri(), B = BOLUMLER[siradaki];
         const s = ekran('ev', `
     <div class="afis"><h1>Hat niye durdu?</h1><p class="alt">Müşteri kızgın. Suçlu, üç şüpheliden biri. Her gün bir arıza.</p>
       <div class="sahneci"><img class="a" src="${R('emre')}" alt="Emre"><img class="k" src="${R('tek')}" alt="Teknisyen">${S ? `<div class="rozet">${S} gündür<br>iş başında</div>` : ''}</div>
       <div class="taban"><div class="tape"></div>${A ? `<button class="btn cal">${IKON.tel}<span>Telefonu aç</span></button>` : '<div class="acilis"><b></b><span></span></div>'}<small></small></div></div>
     <div class="defter"><h2>Arıza defteri</h2><div class="liste"></div><p></p></div>`, false);
         s.querySelector('small').textContent = A ? `${B.arayan} arıyor` : '';
-        s.querySelector('.defter>p').textContent = AYAR.yayin ? `Yeni arıza her gece yarısı gelir. ${AYAR.hesap} © Otomasyon Dünyası, tüm hakları saklıdır.` : `Deneme sürümü: bütün arızalar açık. Yayında her gün bir tane açılacak.`;
+        s.querySelector('.defter>p').textContent = AYAR.yayin ? `${A < BOLUMLER.length ? 'Yeni arıza her gece yarısı gelir. ' : ''}${AYAR.hesap} © Otomasyon Dünyası, tüm hakları saklıdır.` : `Deneme sürümü: bütün arızalar açık. Yayında her gün bir tane açılacak.`;
         const L = s.querySelector('.liste');
         BOLUMLER.forEach((b, i) => {
             const k = kayit.sonuc[i], r = el(`<button class="satir" ${i < A ? '' : 'disabled'}><i style="${yuz(b)}"></i><div><b></b><span></span></div><em>${k ? [0, 1, 2].map(j => IKON.cay(j < cay(k))).join('') : ''}</em></button>`);
@@ -881,14 +907,15 @@ const SESLER = Object.fromEntries("r1a r1b r1c r1e r1f r1g r1h r1i r1j r2a r2b r
             L.append(r);
         });
         const ac_ = s.querySelector('.acilis');
-        if (ac_) { // ilk bölümden önce: bozuk bağlantı sanılmasın, geri sayım görünsün
+        if (ac_) {
+            say_('bekleme-ekrani'); // ilk bölümden önce: bozuk bağlantı sanılmasın, geri sayım görünsün
             const [y, a, g] = AYAR.yayin.split('-').map(Number), acilis = new Date(y, a - 1, g), n = sayac, gun = Math.round((acilis - new Date().setHours(0, 0, 0, 0)) / 864e5);
-            ac_.firstChild.textContent = gun <= 1 ? 'İlk arıza bu gece 00.00’da' : `İlk arıza ${g} Ocak’ta, 00.00’da`;
+            ac_.firstChild.textContent = gun <= 1 ? 'Bu gece 00.00’da açılıyor' : `Oyun ${g} Ocak 00.00’da açılıyor`;
             const say = () => { if (!canliMi(n))
                 return clearInterval(z); const k = Math.ceil((acilis - Date.now()) / 1000); if (k <= 0) {
                 clearInterval(z);
                 return ev_();
-            } ac_.lastChild.textContent = `Oyunun açılmasına ${[k / 3600, k / 60 % 60, k % 60].map(v => String(v | 0).padStart(2, '0')).join(':')}`; };
+            } ac_.lastChild.textContent = `${k >= 3600 ? `${k / 3600 | 0} saat ` : ''}${k >= 60 ? `${k / 60 % 60 | 0} dakika ` : ''}${k % 60} saniye kaldı.`; };
             const z = setInterval(say, 1000);
             say();
         }
@@ -916,6 +943,7 @@ const SESLER = Object.fromEntries("r1a r1b r1c r1e r1f r1g r1h r1i r1j r2a r2b r
         s.querySelector('.ac').onclick = () => { fx.tik(); telefon(i); };
     }
     async function telefon(i) {
+        say_(`bolum-${i + 1}-basladi`);
         const B = BOLUMLER[i], O = B.olay, s = ekran('', `<div class="kat"></div>${KLIP[B.video] ? `<div class="dolu klip"><video src="${V(KLIP[B.video])}" playsinline preload="auto" hidden></video></div>` : ''}<div class="golge"></div><div class="hatta">${IKON.tel}<b></b><span>00.00</span></div><div class="konus"></div>`), k = s.querySelector('.konus'), n = sayac;
         const kat = s.querySelector('.kat'), klip = s.querySelector('.klip video');
         SAHNE = { kat, klip };
@@ -1460,6 +1488,7 @@ const SESLER = Object.fromEntries("r1a r1b r1c r1e r1f r1g r1h r1i r1j r2a r2b r
         return c;
     }
     async function kart(i, D) {
+        say_(`bolum-${i + 1}-bitti`);
         const k = D.sonuc, s = ekran('kart-e', `<small style="order:3"></small>`, false), n = sayac;
         const c = await kartCiz(i, k);
         if (!canliMi(n))
@@ -1514,7 +1543,7 @@ const SESLER = Object.fromEntries("r1a r1b r1c r1e r1f r1g r1h r1i r1j r2a r2b r
         const sonraki = i + 1 < acik() ? i + 1 : -1;
         ile.textContent = sonraki > 0 && (!AYAR.yayin || !kayit.sonuc[sonraki]) ? 'Sıradaki arama' : 'Ana sayfa';
         ile.onclick = () => { fx.tik(); ile.textContent === 'Ana sayfa' ? ev_() : ara(sonraki); };
-        if (AYAR.yayin) {
+        if (AYAR.yayin && acik() < BOLUMLER.length) {
             const z = new Date();
             z.setHours(24, 0, 0, 0);
             const dk = Math.ceil((z - Date.now()) / 6e4);
@@ -1528,4 +1557,5 @@ const SESLER = Object.fromEntries("r1a r1b r1c r1e r1f r1g r1h r1i r1j r2a r2b r
         s.querySelector('.ses').hidden = true;
     }
     ev_();
+    sayAc();
 }
